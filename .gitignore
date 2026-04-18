@@ -1,0 +1,36 @@
+# Build and Tooling
+dist/
+.astro/
+.vercel/
+
+# Dependencies
+node_modules/
+
+# Logs
+*-debug.log*
+*-error.log*
+pnpm-debug.log*
+
+# Environment Variables
+.env
+.env.[a-zA-Z]*
+!.env.example
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+*.local
+
+# IDEs and Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+DESIGN.md
