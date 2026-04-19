@@ -11,7 +11,7 @@
 - **Runtime**: Node.js (>=22.12.0)
 
 ### Frontend & Styling
-- **Styling**: Vanilla CSS (Notion-inspired Design)
+- **Styling**: Vanilla CSS
 - **Icons**: Lucide Icons (Inline SVGs)
 - **Typography**: Inter (Google Fonts)
 
