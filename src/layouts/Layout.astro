@@ -43,28 +43,28 @@ const softwareApp = {
   url: canonicalURL,
   author: {
     "@type": "Organization",
-    "name": "manpuc.me"
-  }
+    name: "manpuc.me",
+  },
 };
 
 // Structured Data: BreadcrumbList
 const breadcrumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "itemListElement": [
+  itemListElement: [
     {
       "@type": "ListItem",
-      "position": 1,
-      "name": isEn ? "Home" : "ホーム",
-      "item": Astro.site?.toString() || "https://pass.manpuc.me"
+      position: 1,
+      name: isEn ? "Home" : "ホーム",
+      item: Astro.site?.toString() || "https://pass.manpuc.me",
     },
     {
       "@type": "ListItem",
-      "position": 2,
-      "name": title,
-      "item": canonicalURL.toString()
-    }
-  ]
+      position: 2,
+      name: title,
+      item: canonicalURL.toString(),
+    },
+  ],
 };
 ---
 
@@ -101,7 +101,10 @@ const breadcrumbs = {
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={ogTitle || title} />
-    <meta property="twitter:description" content={ogDescription || description} />
+    <meta
+      property="twitter:description"
+      content={ogDescription || description}
+    />
     <meta property="twitter:image" content={ogImageURL} />
 
     <!-- PWA & Favicons -->
@@ -113,21 +116,13 @@ const breadcrumbs = {
     <meta name="generator" content={Astro.generator} />
 
     <!-- Structured Data -->
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(softwareApp)}
-    />
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(breadcrumbs)}
-    />
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApp)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
 
-    <!-- Cloudflare Web Analytics -->
     <script
       defer
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token": "3730ea7befce4f00a40b66b1f3e0b4be"}'></script>
-    <!-- End Cloudflare Web Analytics -->
+      src="https://cloud.manpuc.me/script.js"
+      data-website-id="df9d1dc8-cc52-4781-8590-d994b5602afc"></script>
   </head>
   <body>
     <slot />
