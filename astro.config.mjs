@@ -41,6 +41,12 @@ export default defineConfig({
         globPatterns: [
           '**/*.{js,css,html,json,png,svg,woff2}'
         ],
+        globIgnores: [
+          '**/node_modules/**/*',
+          'sw.js',
+          'workbox-*.js',
+          'og-image.png'
+        ],
         navigateFallback: null
       }
     }),

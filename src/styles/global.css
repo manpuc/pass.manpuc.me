@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 :root {
   --bg-color: #ffffff;
   --bg-color-alt: #f6f5f4;
@@ -138,6 +136,19 @@ h1 {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.text-btn:focus-visible,
+.icon-btn:focus-visible,
+.primary-btn:focus-visible,
+.tab-btn:focus-visible,
+.value-display:focus-visible,
+.text-input:focus-visible,
+.footer-info:focus-visible,
+input[type="range"]:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* Hero Section */
@@ -434,14 +445,14 @@ select.text-input {
   color: var(--text-muted);
 }
 
-.explanation-section h3 {
+.explanation-section h2 {
   font-size: 16px;
   font-weight: 600;
   color: var(--text-main);
   margin-bottom: 4px;
 }
 
-.explanation-section h4 {
+.explanation-section h3 {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-main);
@@ -477,7 +488,6 @@ select.text-input {
 
 .explanation-note {
   font-size: 12.5px !important;
-  color: var(--text-placeholder) !important;
   margin-top: 8px;
 }
 
@@ -520,6 +530,7 @@ footer {
 
 .footer-info:hover,
 .footer-info:active,
+.footer-info:focus-visible,
 .footer-info.expanded {
   background: var(--bg-color-alt);
   border-color: var(--border-light);
@@ -551,6 +562,7 @@ footer {
 
 .footer-info:hover .developed-by,
 .footer-info:active .developed-by,
+.footer-info:focus-visible .developed-by,
 .footer-info.expanded .developed-by {
   opacity: 1;
   max-width: 250px;
@@ -560,6 +572,7 @@ footer {
 
 .footer-info:hover .footer-logo,
 .footer-info:active .footer-logo,
+.footer-info:focus-visible .footer-logo,
 .footer-info.expanded .footer-logo {
   transform: scale(1.3) rotate(360deg);
 }

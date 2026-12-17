@@ -48,23 +48,27 @@ const softwareApp = {
 };
 
 // Structured Data: BreadcrumbList
+const siteURL = Astro.site?.toString() || "https://pass.manpuc.me/";
+const breadcrumbItems = [
+  {
+    "@type": "ListItem",
+    position: 1,
+    name: isEn ? "Home" : "ホーム",
+    item: siteURL,
+  },
+];
+if (canonicalURL.toString() !== siteURL) {
+  breadcrumbItems.push({
+    "@type": "ListItem",
+    position: 2,
+    name: title,
+    item: canonicalURL.toString(),
+  });
+}
 const breadcrumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: isEn ? "Home" : "ホーム",
-      item: Astro.site?.toString() || "https://pass.manpuc.me",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: title,
-      item: canonicalURL.toString(),
-    },
-  ],
+  itemListElement: breadcrumbItems,
 };
 ---
 
@@ -96,16 +100,21 @@ const breadcrumbs = {
     <meta property="og:description" content={ogDescription || description} />
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={isEn ? "en_US" : "ja_JP"} />
+    <meta
+      property="og:locale:alternate"
+      content={isEn ? "ja_JP" : "en_US"}
+    />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={ogTitle || title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={ogTitle || title} />
     <meta
-      property="twitter:description"
+      name="twitter:description"
       content={ogDescription || description}
     />
-    <meta property="twitter:image" content={ogImageURL} />
+    <meta name="twitter:image" content={ogImageURL} />
 
     <!-- PWA & Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -114,6 +123,14 @@ const breadcrumbs = {
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#191919" />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
 
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(softwareApp)} />
